@@ -16,7 +16,7 @@ header{background:var(--white);border-bottom:1px solid var(--line);position:stic
 .mark{width:38px;height:38px;border:2px solid var(--gold);border-radius:8px;display:grid;place-items:center;font-size:17px;color:var(--navy)}
 .brand small{display:block;font-size:10px;letter-spacing:1.8px;color:var(--muted);font-weight:600}
 nav{display:flex;gap:25px;align-items:center}nav a{text-decoration:none;color:#465565;font-size:14px}
-nav a:hover{color:var(--blue)}.menu{display:none}
+nav a:hover,.menu:hover{color:var(--blue)}.menu{display:none;text-decoration:none;color:var(--navy);font-size:14px;font-weight:600}
 .hero{background:var(--navy);color:white;padding:76px 0 68px;position:relative;overflow:hidden}
 .hero:after{content:"";position:absolute;width:360px;height:360px;border:1px solid #ffffff20;border-radius:50%;right:-90px;top:-180px}
 .eyebrow{color:#e2c88f;text-transform:uppercase;letter-spacing:2px;font-size:11px;font-weight:700}
@@ -40,24 +40,24 @@ button{cursor:pointer;font:inherit}.searchbox button{border:0;border-radius:5px;
 .values{border-left:3px solid var(--gold);padding:8px 0 8px 20px}.values strong{display:block;color:var(--navy);margin-bottom:4px}
 footer{background:#0e2033;color:#dbe3eb;padding:30px 0;font-size:13px}
 .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.foot a{color:#e2c88f;text-decoration:none}
-@media(max-width:700px){nav{display:none}.menu{display:block;color:var(--navy);font-size:14px}.hero{padding:58px 0}.searchbox{grid-template-columns:1fr}.searchbox button{padding:13px}.cards{grid-template-columns:1fr}.about-grid{grid-template-columns:1fr}section{padding:45px 0}}
+@media(max-width:700px){nav{display:none}.menu{display:block}.hero{padding:58px 0}.searchbox{grid-template-columns:1fr}.searchbox button{padding:13px}.cards{grid-template-columns:1fr}.about-grid{grid-template-columns:1fr}section{padding:45px 0}}
 </style>
 </head>
 <body>
 <header><div class="wrap nav">
 <a class="brand" href="#"><span class="mark">G&amp;G</span><span>GIGS &amp; GRANTS<small>OPPORTUNITIES WITHOUT BORDERS</small></span></a>
-<nav><a href="#opportunities">Opportunities</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
-<span class="menu">Explore ↓</span>
+<nav><a href="#opportunities">Discover</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+<a class="menu" href="#opportunities" aria-label="Discover opportunities">Discover ↓</a>
 </div></header>
 <main>
 <section class="hero"><div class="wrap">
 <div class="eyebrow">Your next opportunity starts here</div>
 <h1>Find opportunities.<br>Move your future forward.</h1>
 <p>Discover jobs and internships from organisations around the world. Gigs &amp; Grants is building a trusted place to find your next step.</p>
-<div class="actions"><a class="btn primary" href="#opportunities">Explore opportunities</a><a class="btn outline" href="#about">Learn about us</a></div>
+<div class="actions"><a class="btn primary" href="#opportunities">Discover opportunities</a><a class="btn outline" href="#about">Learn about us</a></div>
 </div></section>
 <section id="opportunities"><div class="wrap">
-<div class="section-head"><h2>Explore opportunities</h2><p>Search the board as it grows.</p></div>
+<div class="section-head"><h2>Discover opportunities</h2><p>Search the board as it grows.</p></div>
 <div class="searchbox">
 <input id="keywords" type="search" placeholder="Job title, skill or keyword" aria-label="Search keywords">
 <select id="type" aria-label="Opportunity type"><option value="">All opportunity types</option><option>Full-time</option><option>Part-time</option><option>Internship</option><option>Remote</option></select>
@@ -81,6 +81,14 @@ footer{background:#0e2033;color:#dbe3eb;padding:30px 0;font-size:13px}
 </main>
 <footer><div class="wrap foot"><span>© 2026 Gigs &amp; Grants</span><span>Opportunities without borders.</span></div></footer>
 <script>
-function searchBoard(){const q=document.getElementById('keywords').value.trim();const t=document.getElementById('type').value;const note=document.getElementById('searchNote');note.textContent=(q||t)?'No matching listings yet. We are preparing verified opportunities.':'This is an early preview. No vacancies have been published yet.';}
+function searchBoard(){
+  const q=document.getElementById('keywords').value.trim();
+  const t=document.getElementById('type').value;
+  const note=document.getElementById('searchNote');
+  note.textContent=(q||t)
+    ?'No matching listings yet. We are preparing verified opportunities.'
+    :'This is an early preview. No vacancies have been published yet.';
+}
 </script>
-</body></html>
+</body>
+</html>
