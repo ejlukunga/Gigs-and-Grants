@@ -1,94 +1,351 @@
+
 <!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Gigs & Grants helps people discover jobs, internships and opportunities worldwide.">
-<meta name="theme-color" content="#142b45">
-<title>Gigs & Grants | Opportunities without borders</title>
+<meta name="description" content="Gigs & Grants connects people with jobs, internships and educational opportunities.">
+<title>Gigs & Grants | Opportunities for Everyone</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0"></script>
 <style>
-:root{--navy:#142b45;--blue:#2476a8;--gold:#c6a15b;--ink:#1d2935;--muted:#657383;--line:#e4e9ee;--paper:#f5f7f9;--white:#fff}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:var(--paper);line-height:1.55}
-a{color:inherit}.wrap{width:min(1100px,92%);margin:auto}
-header{background:var(--white);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
-.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:18px}
-.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--navy);font-weight:800;letter-spacing:.4px}
-.mark{width:38px;height:38px;border:2px solid var(--gold);border-radius:8px;display:grid;place-items:center;font-size:17px;color:var(--navy)}
-.brand small{display:block;font-size:10px;letter-spacing:1.8px;color:var(--muted);font-weight:600}
-nav{display:flex;gap:25px;align-items:center}nav a{text-decoration:none;color:#465565;font-size:14px}
-nav a:hover,.menu:hover{color:var(--blue)}.menu{display:none;text-decoration:none;color:var(--navy);font-size:14px;font-weight:600}
-.hero{background:var(--navy);color:white;padding:76px 0 68px;position:relative;overflow:hidden}
-.hero:after{content:"";position:absolute;width:360px;height:360px;border:1px solid #ffffff20;border-radius:50%;right:-90px;top:-180px}
-.eyebrow{color:#e2c88f;text-transform:uppercase;letter-spacing:2px;font-size:11px;font-weight:700}
-h1{font-size:clamp(36px,6vw,58px);line-height:1.08;max-width:720px;margin:16px 0}
-.hero p{color:#d7e0e8;max-width:610px;font-size:17px;margin:0 0 27px}
-.actions{display:flex;gap:12px;flex-wrap:wrap}
-.btn{display:inline-block;padding:12px 19px;border-radius:5px;text-decoration:none;font-weight:700;font-size:14px;border:1px solid transparent}
-.primary{background:var(--gold);color:#17283a}.outline{border-color:#ffffff80;color:white}
-section{padding:58px 0}.section-head{margin-bottom:24px}.section-head h2{font-size:27px;color:var(--navy);margin:0 0 6px}.section-head p{margin:0;color:var(--muted)}
-.searchbox{background:white;border:1px solid var(--line);padding:18px;border-radius:9px;display:grid;grid-template-columns:1fr 1fr auto;gap:12px;box-shadow:0 8px 25px #142b450d}
-input,select{width:100%;padding:13px;border:1px solid #d5dde5;border-radius:5px;background:white;font:inherit;color:var(--ink)}
-button{cursor:pointer;font:inherit}.searchbox button{border:0;border-radius:5px;background:var(--blue);color:white;font-weight:700;padding:0 24px}
-.note{font-size:12px;color:var(--muted);margin:12px 2px 0}
-.empty{background:white;border:1px solid var(--line);border-radius:9px;padding:32px;text-align:center}
-.empty h3{margin:0 0 8px;color:var(--navy)}.empty p{color:var(--muted);max-width:580px;margin:0 auto}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
-.card{background:white;border:1px solid var(--line);border-radius:8px;padding:20px}.card h3{margin:0 0 8px;color:var(--navy);font-size:17px}.card p{margin:0;color:var(--muted);font-size:14px}
-.tag{display:inline-block;background:#edf3f7;color:var(--blue);font-size:11px;font-weight:700;padding:4px 8px;border-radius:20px;margin-bottom:12px}
-.about{background:white}.about-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
-.about h2{font-size:29px;color:var(--navy);margin:0 0 12px}.about p{color:var(--muted)}
-.values{border-left:3px solid var(--gold);padding:8px 0 8px 20px}.values strong{display:block;color:var(--navy);margin-bottom:4px}
-footer{background:#0e2033;color:#dbe3eb;padding:30px 0;font-size:13px}
-.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.foot a{color:#e2c88f;text-decoration:none}
-@media(max-width:700px){nav{display:none}.menu{display:block}.hero{padding:58px 0}.searchbox{grid-template-columns:1fr}.searchbox button{padding:13px}.cards{grid-template-columns:1fr}.about-grid{grid-template-columns:1fr}section{padding:45px 0}}
+:root {
+  --navy:#10243a;
+  --blue:#1769aa;
+  --gold:#d9a441;
+  --bg:#f3f6fa;
+  --white:#fff;
+  --muted:#667789;
+  --line:#e3e9ef;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--navy);font-family:Arial,sans-serif}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+header{background:var(--navy);color:white;padding:14px 5%;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.brand{font-size:21px;font-weight:800;letter-spacing:1px}
+.brand span{color:var(--gold)}
+header nav{display:flex;gap:16px;flex-wrap:wrap}
+header nav a{color:white;text-decoration:none;font-size:14px}
+header nav a:hover{color:var(--gold)}
+.page{max-width:1180px;margin:24px auto;padding:0 16px}
+.welcome{background:linear-gradient(120deg,#10243a,#1769aa);color:white;padding:28px;border-radius:14px;margin-bottom:20px}
+.welcome h1{margin:0 0 8px;font-size:28px}
+.welcome p{margin:0;color:#e1eaf4;line-height:1.5}
+.layout{display:grid;grid-template-columns:220px minmax(0,1fr) 260px;gap:18px;align-items:start}
+.panel,.card{background:white;border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:16px}
+.side-link{display:block;padding:12px;border-radius:8px;color:var(--navy);text-decoration:none;font-weight:600}
+.side-link:hover,.side-link.active{background:#eaf2fa;color:var(--blue)}
+h2{font-size:19px;margin:0 0 14px}
+h3{font-size:16px;margin:0 0 8px}
+.muted{color:var(--muted);font-size:13px;line-height:1.5}
+.btn{background:var(--blue);color:white;border:0;border-radius:7px;padding:11px 15px;font-weight:700}
+.btn:hover{filter:brightness(.94)}
+.btn.gold{background:var(--gold);color:var(--navy)}
+.btn.light{background:#eaf2fa;color:var(--navy)}
+.btn.danger{background:#a93636}
+input,textarea{width:100%;padding:11px;border:1px solid #ccd6e0;border-radius:7px;margin:6px 0 12px;background:white}
+textarea{min-height:85px;resize:vertical}
+label{font-size:13px;font-weight:700}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row>*{flex:1}
+.auth{max-width:480px;margin:25px auto}
+.auth .btn{width:100%;margin:4px 0}
+.hidden{display:none!important}
+.status{font-size:13px;margin:10px 0;color:var(--blue);line-height:1.5}
+.stat{background:#f4f7fa;border-radius:9px;padding:13px;margin-top:10px}
+.stat strong{display:block;font-size:20px;color:var(--blue)}
+.tag{display:inline-block;background:#eaf2fa;color:#1769aa;padding:5px 9px;border-radius:20px;font-size:12px;margin:3px}
+.section{scroll-margin-top:20px}
+footer{text-align:center;padding:25px;color:var(--muted);font-size:13px}
+@media(max-width:900px){.layout{grid-template-columns:190px minmax(0,1fr)}.right{grid-column:1/-1}}
+@media(max-width:620px){header{padding:13px 16px}.layout{grid-template-columns:1fr}.left{order:0}.main{order:1}.right{order:2}.welcome h1{font-size:23px}.page{margin:16px auto}}
 </style>
 </head>
 <body>
-<header><div class="wrap nav">
-<a class="brand" href="#"><span class="mark">G&amp;G</span><span>GIGS &amp; GRANTS<small>OPPORTUNITIES WITHOUT BORDERS</small></span></a>
-<nav><a href="#opportunities">Discover</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
-<a class="menu" href="#opportunities" aria-label="Discover opportunities">Discover ↓</a>
-</div></header>
-<main>
-<section class="hero"><div class="wrap">
-<div class="eyebrow">Your next opportunity starts here</div>
-<h1>Find opportunities.<br>Move your future forward.</h1>
-<p>Discover jobs and internships from organisations around the world. Gigs &amp; Grants is building a trusted place to find your next step.</p>
-<div class="actions"><a class="btn primary" href="#opportunities">Discover opportunities</a><a class="btn outline" href="#about">Learn about us</a></div>
-</div></section>
-<section id="opportunities"><div class="wrap">
-<div class="section-head"><h2>Discover opportunities</h2><p>Search the board as it grows.</p></div>
-<div class="searchbox">
-<input id="keywords" type="search" placeholder="Job title, skill or keyword" aria-label="Search keywords">
-<select id="type" aria-label="Opportunity type"><option value="">All opportunity types</option><option>Full-time</option><option>Part-time</option><option>Internship</option><option>Remote</option></select>
-<button type="button" onclick="searchBoard()">Search</button>
-</div>
-<p class="note" id="searchNote">This is an early preview. No vacancies have been published yet. Listings will be added after verification.</p>
-<div class="empty" id="emptyState" style="margin-top:22px">
-<h3>We're preparing our first verified listings.</h3>
-<p>Check back soon. We will link applicants to the official employer application page and clearly show eligibility and closing dates.</p>
-</div>
-</div></section>
-<section class="about" id="about"><div class="wrap about-grid">
-<div><div class="eyebrow">About Gigs &amp; Grants</div><h2>Opportunities without borders.</h2><p>Gigs &amp; Grants is an emerging opportunities platform focused on helping people discover employment and internship opportunities. Our goal is to make opportunity information easier to find, understand and access.</p></div>
-<div class="values"><strong>Trust comes first.</strong><p>We aim to review opportunities before publishing and direct applicants to official application channels. Always confirm details with the employer before sharing personal information.</p></div>
-</div></section>
-<section id="contact"><div class="wrap">
-<div class="section-head"><h2>Contact</h2><p>Have an opportunity to share or a question for our team?</p></div>
-<p>Email: <a href="mailto:hello@gigsandgrants.com">hello@gigsandgrants.com</a></p>
-<p class="note">This email address is a placeholder and is not monitored. Replace it with an address you control before launch.</p>
-</div></section>
+
+<header>
+  <div class="brand">GIGS <span>&</span> GRANTS</div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#discover">Discover</a>
+    <a href="#profile">My Profile</a>
+    <a href="#about">About</a>
+  </nav>
+  <button class="btn gold" id="headerAuth" onclick="showAuth()">Sign in</button>
+</header>
+
+<main class="page">
+  <section class="welcome" id="home">
+    <h1>Find opportunities. Move your future forward.</h1>
+    <p>Discover jobs, internships and educational opportunities. Build your professional journey with Gigs & Grants.</p>
+  </section>
+
+  <section id="authPanel" class="panel auth hidden">
+    <h2 id="authTitle">Welcome to Gigs & Grants</h2>
+    <p class="muted">Create an account or sign in to manage your profile.</p>
+    <label for="email">Email address</label>
+    <input id="email" type="email" autocomplete="email" placeholder="you@example.com">
+    <label for="password">Password</label>
+    <input id="password" type="password" autocomplete="current-password" placeholder="At least 8 characters">
+    <div id="signupFields" class="hidden">
+      <label for="displayName">Display name</label>
+      <input id="displayName" maxlength="60" placeholder="Name you want displayed">
+    </div>
+    <button class="btn" id="authButton" onclick="signIn()">Sign in</button>
+    <button class="btn light" id="switchAuth" onclick="toggleAuthMode()">Create an account</button>
+    <button class="btn light" onclick="hideAuth()">Close</button>
+    <p id="authMessage" class="status" aria-live="polite"></p>
+  </section>
+
+  <div class="layout">
+    <aside class="left">
+      <div class="panel">
+        <h2>Workspace</h2>
+        <a class="side-link active" href="#home">⌂ Home</a>
+        <a class="side-link" href="#discover">⌕ Discover</a>
+        <a class="side-link" href="#profile">◉ My Profile</a>
+        <a class="side-link" href="#saved">☆ Saved</a>
+        <a class="side-link" href="#connections">♧ Connections</a>
+        <hr style="border:0;border-top:1px solid var(--line);margin:14px 0">
+        <p class="muted" id="accountStatus">You are browsing as a guest.</p>
+        <button class="btn light hidden" id="logoutButton" onclick="signOut()">Sign out</button>
+      </div>
+    </aside>
+
+    <section class="main">
+      <div class="card">
+        <h2>Your opportunity hub</h2>
+        <p class="muted">A central place to explore opportunities, manage your professional profile and plan your next step.</p>
+        <div class="row">
+          <div class="stat"><strong>01</strong><span class="muted">Discover opportunities</span></div>
+          <div class="stat"><strong>02</strong><span class="muted">Build your profile</span></div>
+        </div>
+      </div>
+
+      <div class="card section" id="discover">
+        <h2>Discover opportunities</h2>
+        <p class="muted">Search for jobs and internships. Verified listings will appear here once the opportunity system is connected.</p>
+        <input id="searchInput" placeholder="Search jobs, internships or keywords..." disabled>
+        <div class="stat">
+          <h3>Opportunity listings are coming soon</h3>
+          <p class="muted">We are preparing the listings system. No vacancies have been published yet.</p>
+        </div>
+      </div>
+
+      <div class="card section" id="profile">
+        <h2>My Profile</h2>
+        <p class="muted">Your profile is private by default. You control whether it can be discovered.</p>
+        <div id="profileGuest">
+          <p class="muted">Sign in to create and manage your profile.</p>
+          <button class="btn" onclick="showAuth()">Sign in / Register</button>
+        </div>
+        <div id="profileArea" class="hidden">
+          <label for="profileName">Display name</label>
+          <input id="profileName" maxlength="60" placeholder="Display name">
+          <label for="headline">Professional headline</label>
+          <input id="headline" maxlength="100" placeholder="e.g. Student interested in engineering">
+          <label for="summary">About me</label>
+          <textarea id="summary" maxlength="500" placeholder="Introduce your interests and goals. Avoid private contact details."></textarea>
+          <label for="country">Country</label>
+          <input id="country" maxlength="60" placeholder="Country">
+          <label for="education">Education level</label>
+          <input id="education" maxlength="100" placeholder="e.g. Secondary school">
+          <label><input id="discoverable" type="checkbox" style="width:auto;margin-right:7px">Allow approved employers to discover my profile</label>
+          <button class="btn" onclick="saveProfile()">Save profile</button>
+
+          <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
+          <h3>Qualifications</h3>
+          <input id="qualification" maxlength="120" placeholder="Qualification or certificate">
+          <input id="institution" maxlength="120" placeholder="Institution">
+          <button class="btn light" onclick="addQualification()">Add qualification</button>
+          <div id="qualificationList" class="muted"></div>
+
+          <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
+          <h3>Skills</h3>
+          <input id="skillInput" maxlength="60" placeholder="Add a skill">
+          <button class="btn light" onclick="addSkill()">Add skill</button>
+          <div id="skillList"></div>
+        </div>
+        <p id="profileMessage" class="status" aria-live="polite"></p>
+      </div>
+
+      <div class="card section" id="saved">
+        <h2>Saved opportunities</h2>
+        <p class="muted">Your bookmarked jobs and internships will appear here when listings are available.</p>
+      </div>
+
+      <div class="card section" id="connections">
+        <h2>Connections</h2>
+        <p class="muted">Professional networking is planned for a later stage. It is not active yet.</p>
+      </div>
+    </section>
+
+    <aside class="right">
+      <div class="panel">
+        <h2>Quick overview</h2>
+        <div class="stat"><strong>Jobs</strong><span class="muted">Coming soon</span></div>
+        <div class="stat"><strong>Internships</strong><span class="muted">Coming soon</span></div>
+        <div class="stat"><strong>Scholarships</strong><span class="muted">Planned expansion</span></div>
+      </div>
+      <div class="panel" id="about">
+        <h2>About G&G</h2>
+        <p class="muted">Gigs & Grants is being built to connect people with employment, internships and educational opportunities.</p>
+      </div>
+    </aside>
+  </div>
 </main>
-<footer><div class="wrap foot"><span>© 2026 Gigs &amp; Grants</span><span>Opportunities without borders.</span></div></footer>
+
+<footer>© 2026 Gigs & Grants. Opportunities for everyone.</footer>
+
 <script>
-function searchBoard(){
-  const q=document.getElementById('keywords').value.trim();
-  const t=document.getElementById('type').value;
-  const note=document.getElementById('searchNote');
-  note.textContent=(q||t)
-    ?'No matching listings yet. We are preparing verified opportunities.'
-    :'This is an early preview. No vacancies have been published yet.';
+const SUPABASE_URL = "https://jptbkijyjvlhraswxhqb.supabase.co";
+const SUPABASE_KEY = "sb_publishable_z0oynOPpIqBeVZQYXTnang_3ZYO88Xu";
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+let currentUser = null;
+let signupMode = false;
+
+function message(id, text) {
+  document.getElementById(id).textContent = text;
 }
+function showAuth() {
+  document.getElementById("authPanel").classList.remove("hidden");
+  document.getElementById("email").focus();
+}
+function hideAuth() {
+  document.getElementById("authPanel").classList.add("hidden");
+}
+function toggleAuthMode() {
+  signupMode = !signupMode;
+  document.getElementById("authTitle").textContent = signupMode ? "Create your account" : "Welcome back";
+  document.getElementById("authButton").textContent = signupMode ? "Create account" : "Sign in";
+  document.getElementById("switchAuth").textContent = signupMode ? "Already have an account? Sign in" : "Create an account";
+  document.getElementById("signupFields").classList.toggle("hidden", !signupMode);
+  document.getElementById("password").autocomplete = signupMode ? "new-password" : "current-password";
+  message("authMessage", "");
+}
+async function signIn() {
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+  if (!email || !password) return message("authMessage", "Enter your email and password.");
+  message("authMessage", "Please wait...");
+  if (signupMode) {
+    const displayName = document.getElementById("displayName").value.trim();
+    if (!displayName) return message("authMessage", "Please enter a display name.");
+    if (password.length < 8) return message("authMessage", "Use a password with at least 8 characters.");
+    const { error } = await db.auth.signUp({
+      email, password,
+      options: {
+        data: { full_name: displayName },
+        emailRedirectTo: window.location.href.split("#")[0]
+      }
+    });
+    if (error) return message("authMessage", error.message);
+    message("authMessage", "Account request received. Check your email for a confirmation link before signing in.");
+  } else {
+    const { error } = await db.auth.signInWithPassword({ email, password });
+    if (error) return message("authMessage", error.message);
+    hideAuth();
+  }
+}
+async function signOut() {
+  const { error } = await db.auth.signOut();
+  if (error) return message("profileMessage", error.message);
+  currentUser = null;
+  updateUI();
+}
+function updateUI() {
+  const signedIn = !!currentUser;
+  document.getElementById("headerAuth").textContent = signedIn ? "My account" : "Sign in";
+  document.getElementById("accountStatus").textContent = signedIn ? "You are signed in." : "You are browsing as a guest.";
+  document.getElementById("logoutButton").classList.toggle("hidden", !signedIn);
+  document.getElementById("profileGuest").classList.toggle("hidden", signedIn);
+  document.getElementById("profileArea").classList.toggle("hidden", !signedIn);
+  if (signedIn) loadProfile();
+}
+async function loadProfile() {
+  const { data, error } = await db.from("profiles").select("*").eq("user_id", currentUser.id).single();
+  if (error) return message("profileMessage", "Could not load your profile: " + error.message);
+  document.getElementById("profileName").value = data.full_name || "";
+  document.getElementById("headline").value = data.headline || "";
+  document.getElementById("summary").value = data.summary || "";
+  document.getElementById("country").value = data.country || "";
+  document.getElementById("education").value = data.education_level || "";
+  document.getElementById("discoverable").checked = !!data.profile_discoverable;
+  loadQualifications();
+  loadSkills();
+}
+async function saveProfile() {
+  if (!currentUser) return;
+  const updates = {
+    full_name: document.getElementById("profileName").value.trim(),
+    headline: document.getElementById("headline").value.trim(),
+    summary: document.getElementById("summary").value.trim(),
+    country: document.getElementById("country").value.trim(),
+    education_level: document.getElementById("education").value.trim(),
+    profile_discoverable: document.getElementById("discoverable").checked,
+    updated_at: new Date().toISOString()
+  };
+  const { error } = await db.from("profiles").update(updates).eq("user_id", currentUser.id);
+  message("profileMessage", error ? error.message : "Profile saved.");
+}
+async function addQualification() {
+  if (!currentUser) return;
+  const qualification = document.getElementById("qualification").value.trim();
+  const institution = document.getElementById("institution").value.trim();
+  if (!qualification) return message("profileMessage", "Enter a qualification first.");
+  const { error } = await db.from("profile_qualifications").insert({
+    user_id: currentUser.id, qualification, institution
+  });
+  if (error) return message("profileMessage", error.message);
+  document.getElementById("qualification").value = "";
+  document.getElementById("institution").value = "";
+  message("profileMessage", "Qualification added.");
+  loadQualifications();
+}
+async function loadQualifications() {
+  const { data, error } = await db.from("profile_qualifications").select("qualification,institution").eq("user_id", currentUser.id);
+  const box = document.getElementById("qualificationList");
+  if (error) return box.textContent = "Could not load qualifications.";
+  box.innerHTML = "";
+  (data || []).forEach(item => {
+    const p = document.createElement("p");
+    p.textContent = item.qualification + (item.institution ? " — " + item.institution : "");
+    box.appendChild(p);
+  });
+}
+async function addSkill() {
+  if (!currentUser) return;
+  const skill = document.getElementById("skillInput").value.trim();
+  if (!skill) return message("profileMessage", "Enter a skill first.");
+  const { error } = await db.from("profile_skills").insert({ user_id: currentUser.id, skill });
+  if (error) return message("profileMessage", error.message);
+  document.getElementById("skillInput").value = "";
+  message("profileMessage", "Skill added.");
+  loadSkills();
+}
+async function loadSkills() {
+  const { data, error } = await db.from("profile_skills").select("skill").eq("user_id", currentUser.id);
+  const box = document.getElementById("skillList");
+  if (error) return box.textContent = "Could not load skills.";
+  box.innerHTML = "";
+  (data || []).forEach(item => {
+    const span = document.createElement("span");
+    span.className = "tag";
+    span.textContent = item.skill;
+    box.appendChild(span);
+  });
+}
+async function startApp() {
+  const { data } = await db.auth.getSession();
+  currentUser = data.session ? data.session.user : null;
+  updateUI();
+  db.auth.onAuthStateChange((_event, session) => {
+    currentUser = session ? session.user : null;
+    updateUI();
+  });
+}
+startApp();
 </script>
 </body>
 </html>
